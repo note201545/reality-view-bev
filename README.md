@@ -8,6 +8,18 @@
   <br><sub>학습에 쓰지 않은 CARLA 주행 · 위: 실제 화면과 모델이 그린 Reality View · 아래: 앞 카메라 입력, 예측 BEV, 정답 BEV · <a href="docs/videos/rv_ipm_ved_50k.mp4">전체 영상</a></sub>
 </p>
 
+## 시연 영상
+
+학습에 쓰지 않은 CARLA Town10HD 60초 주행을 세 모델로 처리한 영상입니다.
+
+| 영상 | 모델 |
+|---|---|
+| [rv_cam2bev_only.mp4](docs/videos/rv_cam2bev_only.mp4) | Cam2BEV로만 학습한 VED — 도로가 얼룩지고 앞차가 깜빡임 |
+| [rv_ipm_ved_10k.mp4](docs/videos/rv_ipm_ved_10k.mp4) | CARLA 1만 장 ipm_ved + 시간 누적 |
+| [rv_ipm_ved_50k.mp4](docs/videos/rv_ipm_ved_50k.mp4) | CARLA 5만 장 ipm_ved + 시간 누적 |
+
+> 링크를 누르면 파일 페이지가 열립니다. 재생이 안 되면 **View raw** 또는 다운로드로 보세요.
+
 ## 왜 만들었나
 
 카메라 영상을 위에서 본 화면으로 바꾸는 가장 쉬운 방법은 IPM(역원근 변환)입니다. 하지만 IPM은 모든 픽셀이 땅 위에 있다고 가정해서, 차량·건물처럼 높이가 있는 물체를 바깥쪽으로 길게 늘어뜨립니다.
@@ -62,11 +74,6 @@ Cam2BEV 모델을 CARLA에 그대로 쓰면 **mIoU 0.615 → 0.205**로 급락�
 <p align="center"><img src="docs/images/carla-demo-frame89.jpg" width="820" alt="같은 주행을 세 모델로 비교한 화면"></p>
 <p align="center"><sub>같은 주행을 세 모델로 비교 · 오른쪽 위 Cam2BEV로만 학습, 아래 CARLA 1만·5만 장 ipm_ved</sub></p>
 
-| 시연 영상 | 모델 |
-|---|---|
-| [rv_cam2bev_only.mp4](docs/videos/rv_cam2bev_only.mp4) | Cam2BEV로만 학습한 VED (도로가 얼룩지고 앞차가 깜빡임) |
-| [rv_ipm_ved_10k.mp4](docs/videos/rv_ipm_ved_10k.mp4) | CARLA 1만 장 ipm_ved + 시간 누적 |
-| [rv_ipm_ved_50k.mp4](docs/videos/rv_ipm_ved_50k.mp4) | CARLA 5만 장 ipm_ved + 시간 누적 |
 
 | 모델 | mIoU |
 |---|:---:|
