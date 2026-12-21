@@ -1,7 +1,7 @@
 # Reality View 축소 재현 — 카메라 4대로 그리는 위에서 본 주행 화면
 
 > 차량 카메라 4대의 영상만으로 주변을 위에서 내려다본(BEV) 지도를 추론하고, 물체를 블록으로 세워 Tesla FSD Reality View 같은 화면을 만든 프로젝트
-> 개인 · 2026.11 – 2026.12 · 데이터 [kcy15/reality-view-carla](https://huggingface.co/datasets/kcy15/reality-view-carla) · 모델 [kcy15/reality-view-models](https://huggingface.co/kcy15/reality-view-models)
+> 데이터 [kcy15/reality-view-carla](https://huggingface.co/datasets/kcy15/reality-view-carla) · 모델 [kcy15/reality-view-models](https://huggingface.co/kcy15/reality-view-models)
 
 <p align="center">
   <img src="docs/images/demo_ipm_ved_50k.gif" width="820" alt="CARLA 주행 화면과 모델이 그린 Reality View 블록 화면">
@@ -146,9 +146,9 @@ bash carla/run_overnight.sh 50000             # 본 수집 (서버가 죽으면 
 
 ## 참고 문헌
 
-- Reiher et al., *A Sim2Real Deep Learning Approach for the Transformation of Images from Multiple Vehicle-Mounted Cameras to a Semantically Segmented Image in Bird's Eye View*, ITSC 2020
-- Lu et al., *Monocular Semantic Occupancy Grid Mapping with Convolutional Variational Encoder-Decoder Networks*, IEEE RA-L 2019
-- Kingma & Welling, *Auto-Encoding Variational Bayes*, ICLR 2014
-- Higgins et al., *β-VAE*, ICLR 2017
-- Ronneberger et al., *U-Net*, MICCAI 2015
-- Dosovitskiy et al., *CARLA: An Open Urban Driving Simulator*, CoRL 2017
+- Reiher et al., *A Sim2Real Deep Learning Approach for the Transformation of Images from Multiple Vehicle-Mounted Cameras to a Semantically Segmented Image in Bird's Eye View*, ITSC
+- Lu et al., *Monocular Semantic Occupancy Grid Mapping with Convolutional Variational Encoder-Decoder Networks*, IEEE RA-L
+- Kingma & Welling, *Auto-Encoding Variational Bayes*, ICLR
+- Higgins et al., *β-VAE*, ICLR
+- Ronneberger et al., *U-Net*, MICCAI
+- Dosovitskiy et al., *CARLA: An Open Urban Driving Simulator*, CoRL
