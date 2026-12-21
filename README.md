@@ -146,9 +146,9 @@ bash carla/run_overnight.sh 50000             # 본 수집 (서버가 죽으면 
 
 ## 참고 문헌
 
-- Reiher et al., *A Sim2Real Deep Learning Approach for the Transformation of Images from Multiple Vehicle-Mounted Cameras to a Semantically Segmented Image in Bird's Eye View*, ITSC
-- Lu et al., *Monocular Semantic Occupancy Grid Mapping with Convolutional Variational Encoder-Decoder Networks*, IEEE RA-L
-- Kingma & Welling, *Auto-Encoding Variational Bayes*, ICLR
-- Higgins et al., *β-VAE*, ICLR
-- Ronneberger et al., *U-Net*, MICCAI
-- Dosovitskiy et al., *CARLA: An Open Urban Driving Simulator*, CoRL
+- Reiher et al., *A Sim2Real Deep Learning Approach for the Transformation of Images from Multiple Vehicle-Mounted Cameras to a Semantically Segmented Image in Bird's Eye View*, ITSC 2020
+- Lu et al., *Monocular Semantic Occupancy Grid Mapping with Convolutional Variational Encoder-Decoder Networks*, IEEE RA-L 2019
+- Kingma & Welling, *Auto-Encoding Variational Bayes*, ICLR 2014
+- Higgins et al., *β-VAE*, ICLR 2017
+- Ronneberger et al., *U-Net*, MICCAI 2015
+- Dosovitskiy et al., *CARLA: An Open Urban Driving Simulator*, CoRL 2017
