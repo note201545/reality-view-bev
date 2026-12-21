@@ -4,8 +4,8 @@
 > 개인 · 2026.11 – 2026.12 · 데이터 [kcy15/reality-view-carla](https://huggingface.co/datasets/kcy15/reality-view-carla) · 모델 [kcy15/reality-view-models](https://huggingface.co/kcy15/reality-view-models)
 
 <p align="center">
-  <img src="docs/images/carla-demo-frame89.jpg" width="820" alt="CARLA 주행 화면과 세 모델이 그린 블록 화면 비교">
-  <br><sub>학습에 쓰지 않은 CARLA 주행. 왼쪽 위 실제 화면, 오른쪽 위 Cam2BEV로만 학습한 모델, 아래는 CARLA 1만·5만 장으로 학습한 ipm_ved</sub>
+  <img src="docs/images/demo_ipm_ved_50k.gif" width="820" alt="CARLA 주행 화면과 모델이 그린 Reality View 블록 화면">
+  <br><sub>학습에 쓰지 않은 CARLA 주행 · 위: 실제 화면과 모델이 그린 Reality View · 아래: 앞 카메라 입력, 예측 BEV, 정답 BEV · <a href="docs/videos/rv_ipm_ved_50k.mp4">전체 영상</a></sub>
 </p>
 
 ## 왜 만들었나
@@ -59,7 +59,14 @@ flowchart LR
 Cam2BEV 모델을 CARLA에 그대로 쓰면 **mIoU 0.615 → 0.205**로 급락했습니다. CARLA 도로가 훨씬 넓은데 모델이 익숙한 폭으로 도로를 줄이고 나머지를 인도로 채웠기 때문입니다.
 그래서 시연할 도로에서 데이터를 직접 모아 학습했습니다 (정밀 지도가 있는 지역에서만 도는 자율주행처럼 '익숙한 도로' 가정).
 
-<p align="center"><img src="docs/images/carla-demo-frame509.jpg" width="820" alt="CARLA 51초 지점: 소방차와 앞선 차량을 잡아낸 화면"></p>
+<p align="center"><img src="docs/images/carla-demo-frame89.jpg" width="820" alt="같은 주행을 세 모델로 비교한 화면"></p>
+<p align="center"><sub>같은 주행을 세 모델로 비교 · 오른쪽 위 Cam2BEV로만 학습, 아래 CARLA 1만·5만 장 ipm_ved</sub></p>
+
+| 시연 영상 | 모델 |
+|---|---|
+| [rv_cam2bev_only.mp4](docs/videos/rv_cam2bev_only.mp4) | Cam2BEV로만 학습한 VED (도로가 얼룩지고 앞차가 깜빡임) |
+| [rv_ipm_ved_10k.mp4](docs/videos/rv_ipm_ved_10k.mp4) | CARLA 1만 장 ipm_ved + 시간 누적 |
+| [rv_ipm_ved_50k.mp4](docs/videos/rv_ipm_ved_50k.mp4) | CARLA 5만 장 ipm_ved + 시간 누적 |
 
 | 모델 | mIoU |
 |---|:---:|
@@ -92,6 +99,39 @@ Cam2BEV 모델을 CARLA에 그대로 쓰면 **mIoU 0.615 → 0.205**로 급락�
 - 입력이 분할 영상이라 인식 단계는 다루지 않음 → RGB 입력
 - CARLA 결과는 한 맵 · 시드 하나 → 다른 맵으로의 일반화
 - 5만 장 모델에 가끔 도로 위 기둥이 섬 (기둥류를 정답에서 뺀 영향으로 추정)
+
+## 폴더 구조와 실행
+
+```
+├── notebooks/     Google Colab 노트북 (단계별)
+├── carla/         CARLA 시연 녹화 · 학습 데이터 수집 스크립트 (로컬 Ubuntu)
+├── environment.yml
+└── docs/          README 이미지 · 시연 영상
+```
+
+| 노트북 | 내용 |
+|---|---|
+| `RV_01_data_check` | Cam2BEV 데이터 내려받기와 확인 |
+| `RV_02_preprocess` | 전처리, IPM 기준 점수, 데이터 로더 (`rv_common.py`) |
+| `RV_03_train` | 결정적 모델 · VED 학습 (β, 잠재 차원 비교) |
+| `RV_05_carla` | CARLA 녹화 주행에 Cam2BEV 모델 적용 |
+| `RV_06_carla_train` | CARLA 수집 데이터로 미세 조정 · ipm_ved 학습, 시연 영상 |
+| `RV_07_restore` | (번외) 블록 화면 → 사진 같은 화면 |
+
+노트북은 Colab에서 Google Drive(`MyDrive/reality_view`)를 연결해 실행합니다. 데이터와 학습한 가중치는 Hugging Face에서 받을 수 있습니다.
+
+CARLA 데이터는 CARLA를 Colab에서 돌리기 어려워 로컬 Ubuntu 노트북에서 모았습니다.
+
+```bash
+conda env create -f environment.yml
+# CARLA 0.9.15 서버 (백그라운드)
+./CarlaUE4.sh -prefernvidia -quality-level=Low -RenderOffScreen -nosound
+
+python carla/stage5_record.py --test          # 카메라 배치 점검
+python carla/stage5_record.py --seconds 60    # 시연용 60초 녹화 (학습 제외)
+python carla/stage6_collect.py --test         # 2분 시험 수집 → 예상 시간 출력
+bash carla/run_overnight.sh 50000             # 본 수집 (서버가 죽으면 재시작 후 이어서)
+```
 
 ## 기술
 

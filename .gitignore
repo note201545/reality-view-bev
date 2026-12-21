@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 데이터·가중치는 Hugging Face에 있음
+*.npz
+*.npy
+*.pt
+*.pth
+*.zip
+carla_rec/
+carla_train/
